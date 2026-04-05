@@ -1,0 +1,158 @@
+.page {
+  min-height: 100vh; background: var(--bg);
+  display: flex; align-items: stretch;
+  position: relative; overflow: hidden;
+}
+
+/* Animated background */
+.grid {
+  position: fixed; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(124,92,252,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,92,252,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.glow1 {
+  position: fixed; top: -200px; left: -200px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.glow2 {
+  position: fixed; bottom: -200px; right: -200px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,170,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.container {
+  display: flex; width: 100%; max-width: 1100px;
+  margin: auto; padding: 40px 24px; gap: 60px;
+  align-items: center; position: relative; z-index: 1;
+}
+
+/* ── Left panel ─── */
+.left { flex: 1; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 32px; }
+.brandIcon { font-size: 26px; color: var(--accent); }
+.brandName { font-family: var(--font-head); font-size: 22px; font-weight: 500; }
+.brandName strong { color: var(--accent2); font-weight: 800; }
+
+.leftTitle {
+  font-family: var(--font-head); font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800; line-height: 1.12; color: var(--text);
+  margin-bottom: 16px;
+}
+.leftTitle span { color: var(--accent2); }
+.leftSub { font-size: 15px; color: var(--text2); line-height: 1.7; max-width: 380px; margin-bottom: 32px; }
+
+.features { display: flex; flex-direction: column; gap: 16px; }
+.feature { display: flex; align-items: flex-start; gap: 14px; }
+.featureIcon {
+  width: 38px; height: 38px; border-radius: var(--r-md); flex-shrink: 0;
+  background: var(--surface); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.featureTitle { font-size: 14px; font-weight: 600; color: var(--text); }
+.featureSub   { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ── Right panel ─── */
+.right { flex: 0 0 420px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r-xl); padding: 32px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  animation: scaleIn 0.4s ease;
+}
+
+.tabs {
+  display: flex; gap: 0; margin-bottom: 28px;
+  background: var(--bg3); border-radius: var(--r-full); padding: 4px;
+}
+.tabItem {
+  flex: 1; text-align: center; padding: 8px 16px;
+  font-size: 13px; font-weight: 500; color: var(--text2);
+  border-radius: var(--r-full); cursor: pointer; transition: all 0.2s;
+  text-decoration: none;
+}
+.tabItem:hover { color: var(--text); }
+.tabActive { background: var(--surface2) !important; color: var(--text) !important; }
+
+.formTitle { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--text); }
+.formSub   { font-size: 13px; color: var(--text2); margin-top: 4px; margin-bottom: 22px; }
+
+.errorBox {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--rose-dim); border: 1px solid rgba(244,63,94,0.3);
+  color: var(--rose); border-radius: var(--r-md);
+  padding: 11px 14px; font-size: 13px; margin-bottom: 18px;
+}
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 13px; font-weight: 500; color: var(--text2); }
+.optional { font-weight: 400; color: var(--text3); }
+
+.passwordWrap { position: relative; }
+.eyeBtn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; opacity: 0.6; transition: opacity 0.2s;
+}
+.eyeBtn:hover { opacity: 1; }
+
+.inputCheck { position: relative; }
+.checkIcon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; }
+
+.strengthRow { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.strengthBars { display: flex; gap: 4px; flex: 1; }
+.strengthBar { flex: 1; height: 3px; border-radius: 99px; transition: background 0.3s; }
+.strengthLabel { font-size: 11px; font-weight: 600; min-width: 40px; }
+
+.checkRow { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.checkRow input { margin-top: 2px; accent-color: var(--accent); }
+.checkLabel { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+.backRow { display: flex; align-items: center; gap: 10px; }
+.submitBtn { width: 100%; }
+
+.hint { font-size: 12px; color: var(--text3); background: var(--bg3); padding: 8px 12px; border-radius: var(--r-sm); }
+
+.switchText { text-align: center; font-size: 13px; color: var(--text2); margin-top: 20px; }
+.switchLink { color: var(--accent2); font-weight: 500; cursor: pointer; }
+.switchLink:hover { color: var(--accent); }
+
+.bonusNote {
+  text-align: center; font-size: 12px; color: var(--text3);
+  background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--r-md); padding: 10px 14px; margin-top: 16px;
+}
+.bonusNote strong { color: var(--amber); }
+
+/* Step indicators */
+.steps { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.stepDot {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface2); color: var(--text3);
+  border: 1px solid var(--border);
+}
+.stepActive { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+.stepDone   { background: var(--green-dim) !important; color: var(--green) !important; border-color: var(--green) !important; }
+.stepLine { flex: 1; height: 2px; background: var(--surface2); border-radius: 99px; transition: background 0.3s; }
+.stepLineDone { background: var(--green) !important; }
+
+.spinner {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+@media (max-width: 820px) {
+  .container { flex-direction: column; padding: 24px 16px; gap: 32px; }
+  .right { flex: none; width: 100%; }
+  .left { text-align: center; }
+  .features { align-items: flex-start; }
+}

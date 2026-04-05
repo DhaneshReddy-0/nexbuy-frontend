@@ -1,0 +1,217 @@
+.page { min-height: 100vh; background: var(--bg); }
+.inner { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+
+.pageHead { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.pageTitle { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: var(--text); }
+.pageCount { font-size: 13px; color: var(--text2); background: var(--surface); border: 1px solid var(--border); padding: 4px 12px; border-radius: var(--r-full); }
+
+/* ── Empty state ── */
+.empty { text-align: center; padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.emptyIcon { font-size: 60px; opacity: 0.25; }
+.emptyTitle { font-family: var(--font-head); font-size: 22px; font-weight: 700; color: var(--text); }
+.emptySub { font-size: 14px; color: var(--text2); }
+
+/* ── Wishlist ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.wishCard {
+  display: flex; gap: 16px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.wishCard:hover { border-color: var(--border2); transform: translateY(-2px); }
+.wishImg { width: 110px; height: 110px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 50px; flex-shrink: 0; cursor: pointer; }
+.wishInfo { padding: 14px 14px 14px 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.wishBrand { font-size: 10px; color: var(--accent2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.wishName  { font-size: 14px; color: var(--text); font-weight: 500; }
+.wishPrice { font-size: 16px; font-weight: 700; font-family: var(--font-head); }
+.wishActions { display: flex; gap: 8px; margin-top: auto; }
+
+/* ── Orders ── */
+.orderList { display: flex; flex-direction: column; gap: 12px; }
+.orderCard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; transition: border-color 0.2s;
+}
+.orderCard:hover { border-color: var(--border2); }
+.orderExpanded { border-color: var(--accent) !important; }
+.orderHeader {
+  display: flex; align-items: center; gap: 20px; padding: 18px 20px;
+  cursor: pointer;
+}
+.orderId   { font-size: 14px; font-weight: 600; color: var(--text); font-family: var(--font-head); }
+.orderDate { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.orderMid  { flex: 1; }
+.orderItems { font-size: 12px; color: var(--text2); }
+.orderTotal { font-size: 16px; font-weight: 700; font-family: var(--font-head); }
+.statusPill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; border-radius: var(--r-full); font-size: 12px; font-weight: 600;
+  background: rgba(124,92,252,0.12); color: var(--accent2); border: 1px solid rgba(124,92,252,0.25);
+}
+.statusCancelled { background: var(--rose-dim) !important; color: var(--rose) !important; border-color: rgba(244,63,94,0.25) !important; }
+.expandIcon { font-size: 11px; color: var(--text3); flex-shrink: 0; }
+
+.orderDetail { padding: 0 20px 20px; border-top: 1px solid var(--border); padding-top: 20px; }
+
+/* Order timeline */
+.timeline { display: flex; align-items: flex-start; gap: 0; margin-bottom: 20px; overflow-x: auto; padding-bottom: 8px; }
+.timelineStep { display: flex; flex-direction: column; align-items: center; min-width: 80px; }
+.timelineDot {
+  width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border);
+  background: var(--surface2); display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0; transition: all 0.3s;
+}
+.timelineDotDone { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff; }
+.timelineLine { flex: 1; height: 2px; background: var(--surface2); margin-top: -18px; width: 80px; transition: background 0.3s; }
+.timelineLineDone { background: var(--accent) !important; }
+.timelineLabel { font-size: 10px; color: var(--text3); margin-top: 8px; text-align: center; }
+
+.orderItems2 { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.orderItem { display: flex; align-items: center; gap: 12px; background: var(--bg3); border-radius: var(--r-md); padding: 10px 14px; }
+.orderItemImg { font-size: 28px; }
+.orderItemName { font-size: 13px; color: var(--text); font-weight: 500; }
+.orderItemMeta { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+.orderFooterRow { display: flex; align-items: center; justify-content: space-between; }
+.orderActions { display: flex; gap: 8px; }
+.pointsEarned { font-size: 12px; color: var(--amber); font-weight: 500; }
+.slotNote { font-size: 12px; color: var(--text2); }
+
+/* ── Track ── */
+.trackBox {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 24px; margin-bottom: 24px;
+}
+.trackLabel { font-size: 14px; color: var(--text2); margin-bottom: 12px; font-weight: 500; }
+.trackRow { display: flex; gap: 10px; }
+.trackError { font-size: 13px; color: var(--rose); margin-top: 10px; }
+
+.trackResult { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+.trackResultHead { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.trackId   { font-family: var(--font-head); font-size: 20px; font-weight: 700; }
+.trackDate { font-size: 13px; color: var(--text2); margin-top: 3px; }
+
+.progressWrap { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.progressBar { flex: 1; height: 6px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+.progressFill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: 99px; transition: width 0.8s ease; }
+.progressPct { font-size: 13px; font-weight: 700; color: var(--accent2); }
+
+.trackTimeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 24px; }
+.tStep { display: flex; align-items: flex-start; gap: 14px; position: relative; padding-bottom: 20px; }
+.tStep:last-child { padding-bottom: 0; }
+.tDot {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: var(--surface2); border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center; font-size: 14px;
+  z-index: 1; transition: all 0.3s;
+}
+.tDone .tDot { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
+.tCurrent .tDot { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 16px rgba(124,92,252,0.4); }
+.tLine {
+  position: absolute; left: 17px; top: 36px; width: 2px;
+  height: calc(100% - 36px); background: var(--surface2);
+}
+.tLineDone { background: var(--accent); }
+.tInfo { padding-top: 8px; }
+.tLabel { font-size: 14px; font-weight: 600; color: var(--text2); }
+.tDone .tLabel, .tCurrent .tLabel { color: var(--text); }
+.tSub { font-size: 12px; color: var(--accent2); margin-top: 3px; }
+
+.trackSummary { background: var(--bg3); border-radius: var(--r-md); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.trackSummaryRow { display: flex; justify-content: space-between; font-size: 13px; }
+.trackSummaryRow span:first-child { color: var(--text2); }
+.trackSummaryRow span:last-child { color: var(--text); font-weight: 500; }
+
+/* ── Profile ── */
+.profileHero {
+  display: flex; align-items: center; gap: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl);
+  padding: 24px 28px; margin-bottom: 24px;
+}
+.profileAvatar {
+  width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700; color: #fff;
+}
+.profileName  { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+.profileEmail { font-size: 13px; color: var(--text2); margin-top: 3px; }
+.profileBadges { display: flex; gap: 8px; margin-top: 8px; }
+
+.statRow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.statCard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 20px 16px; text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.statCard:hover { border-color: var(--border2); transform: translateY(-2px); }
+.statIcon { font-size: 22px; margin-bottom: 8px; }
+.statVal   { font-family: var(--font-head); font-size: 22px; font-weight: 700; }
+.statLabel { font-size: 11px; color: var(--text2); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.tabBar { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-full); padding: 4px; margin-bottom: 24px; }
+.tabBtn { flex: 1; padding: 9px; border-radius: var(--r-full); font-size: 13px; font-weight: 500; color: var(--text2); transition: all 0.2s; text-align: center; }
+.tabBtn:hover { color: var(--text); background: var(--surface2); }
+.tabBtnActive { background: var(--accent) !important; color: #fff !important; }
+
+.tabContent { animation: fadeIn 0.3s ease; }
+
+/* Overview tab */
+.overviewGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.overviewCard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 24px; cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.overviewCard:hover { border-color: var(--accent); transform: translateY(-2px); }
+.overviewIcon  { font-size: 32px; margin-bottom: 10px; }
+.overviewTitle { font-size: 15px; font-weight: 600; color: var(--text); }
+.overviewSub   { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* Wallet tab */
+.walletCard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px;
+  display: flex; flex-direction: column; gap: 20px; max-width: 520px;
+}
+.walletBal { text-align: center; }
+.walletLabel { font-size: 13px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.07em; }
+.walletAmount { font-family: var(--font-head); font-size: 44px; font-weight: 800; color: var(--teal); margin-top: 6px; }
+.topupLabel { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+.quickAmts { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.quickAmt  { border: 1px solid var(--border); }
+.topupRow  { display: flex; gap: 10px; }
+.walletNote { font-size: 12px; color: var(--text3); background: var(--bg3); border-radius: var(--r-md); padding: 12px; line-height: 1.6; }
+
+/* Membership tab */
+.memberGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 680px; }
+.memberCard {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 24px; display: flex; flex-direction: column; gap: 10px; text-align: center;
+}
+.memberActive { border-color: var(--accent); background: rgba(124,92,252,0.05); }
+.memberIcon { font-size: 36px; }
+.memberTier { font-family: var(--font-head); font-size: 20px; font-weight: 800; }
+.memberPrice { font-size: 14px; color: var(--text2); }
+.memberPerks { text-align: left; display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.memberPerks li { font-size: 13px; color: var(--text2); display: flex; gap: 8px; }
+.currentBadge { align-self: center; }
+.upgradeBtn { width: 100%; }
+
+/* Points tab */
+.pointsCard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+.pointsBig { text-align: center; }
+.pointsBigVal { font-family: var(--font-head); font-size: 48px; font-weight: 800; color: var(--amber); }
+.pointsBigSub { font-size: 14px; color: var(--text2); margin-top: 4px; }
+.pointsValue { text-align: center; font-size: 14px; color: var(--text2); background: var(--amber-dim); border-radius: var(--r-md); padding: 12px; }
+.pointsValue strong { color: var(--amber); }
+.pointsHowTitle { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+.pointsHowGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.howCard { background: var(--bg3); border-radius: var(--r-md); padding: 14px; text-align: center; }
+.howIcon { font-size: 24px; margin-bottom: 6px; }
+.howHow  { font-size: 12px; color: var(--text2); }
+.howEarn { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 3px; }
+
+@media (max-width: 680px) {
+  .statRow { grid-template-columns: repeat(2, 1fr); }
+  .memberGrid { grid-template-columns: 1fr; }
+  .overviewGrid { grid-template-columns: 1fr; }
+}
